@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugins xmlns="urn:org.androidaudioplugin.core">
+    <plugin backend="LV2" name="Stereo Dimension" category="Effect" developer="Luan Alves"
+        unique-id="lv2:https://github.com/luanpsalves/Stereo-Dimension#stereo-dimension"
+        library="libandroidaudioplugin-lv2.so" entrypoint="GetAndroidAudioPluginFactoryLV2Bridge"
+        assets="/lv2/stereo-dimension.lv2/">
+        <extensions bom="0.13.0"/>
+    </plugin>
+</plugins>
