@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(StereoDimensionAndroid LANGUAGES C CXX)
+get_filename_component(STEREO_DIMENSION_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../../.." ABSOLUTE)
+set(STEREO_DIMENSION_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+add_subdirectory("${STEREO_DIMENSION_ROOT}" "${CMAKE_BINARY_DIR}/stereo-dimension")
