@@ -1,0 +1,24 @@
+name: Build Stereo Dimension
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar CMake
+        run: cmake -S . -B build
+
+      - name: Compilar
+        run: cmake --build build --config Release
+
+      - name: Executar teste
+        run: ctest --test-dir build --output-on-failure
