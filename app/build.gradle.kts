@@ -1,7 +1,7 @@
 plugins { id("com.android.application") }
 android {
     namespace = "com.luanpsalves.stereodimension"
-    compileSdk = 36
+    compileSdk = 37
     ndkVersion = "29.0.14206865"
     defaultConfig {
         applicationId = "com.luanpsalves.stereodimension"
