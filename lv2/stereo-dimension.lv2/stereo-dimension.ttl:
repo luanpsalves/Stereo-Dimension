@@ -1,0 +1,35 @@
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://github.com/luanpsalves/Stereo-Dimension#stereo-dimension>
+    a lv2:Plugin ;
+    doap:name "Stereo Dimension" ;
+    rdfs:comment "Stereo chorus effect" ;
+    lv2:project <https://github.com/luanpsalves/Stereo-Dimension> ;
+    lv2:requiredFeature lv2:hardRTCapable ;
+    lv2:port
+        [
+            a lv2:InputPort, lv2:AudioPort ;
+            lv2:index 0 ;
+            lv2:symbol "in_l" ;
+            lv2:name "Input Left"
+        ],
+        [
+            a lv2:InputPort, lv2:AudioPort ;
+            lv2:index 1 ;
+            lv2:symbol "in_r" ;
+            lv2:name "Input Right"
+        ],
+        [
+            a lv2:OutputPort, lv2:AudioPort ;
+            lv2:index 2 ;
+            lv2:symbol "out_l" ;
+            lv2:name "Output Left"
+        ],
+        [
+            a lv2:OutputPort, lv2:AudioPort ;
+            lv2:index 3 ;
+            lv2:symbol "out_r" ;
+            lv2:name "Output Right"
+        ] .
