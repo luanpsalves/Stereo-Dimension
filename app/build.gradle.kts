@@ -1,7 +1,7 @@
 plugins { id("com.android.application") }
 android {
     namespace = "com.luanpsalves.stereodimension"
-    compileSdk = 37
+    compileSdk = 36
     ndkVersion = "29.0.14206865"
     defaultConfig {
         applicationId = "com.luanpsalves.stereodimension"
@@ -17,8 +17,8 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
 dependencies {
-    implementation("org.androidaudioplugin:androidaudioplugin:0.13.0")
-    implementation("org.androidaudioplugin:androidaudioplugin-ui-compose-app:0.13.0")
-    implementation("org.androidaudioplugin:androidaudioplugin-ui-web:0.13.0")
-    implementation("org.androidaudioplugin:androidaudioplugin-lv2:0.8.0")
+    implementation("org.androidaudioplugin:androidaudioplugin:0.11.1")
+    implementation("org.androidaudioplugin:androidaudioplugin-ui-compose-app:0.11.1")
+    implementation("org.androidaudioplugin:androidaudioplugin-ui-web:0.11.1")
+    implementation("org.androidaudioplugin:androidaudioplugin-lv2:0.6.1")
 }
