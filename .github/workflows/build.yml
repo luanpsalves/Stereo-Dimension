@@ -40,7 +40,7 @@ jobs:
           packages: "platform-tools platforms;android-36 build-tools;36.0.0 ndk;29.0.14206865 cmake;3.31.5"
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "9.3.0"
+          gradle-version: "9.6.0"
       - name: Build Android AAP APK
         run: gradle :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
