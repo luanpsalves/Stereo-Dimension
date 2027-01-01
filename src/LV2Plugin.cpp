@@ -15,7 +15,12 @@ enum PortIndex {
     INPUT_LEFT = 0,
     INPUT_RIGHT = 1,
     OUTPUT_LEFT = 2,
-    OUTPUT_RIGHT = 3
+    OUTPUT_RIGHT = 3,
+    SPEED = 4,
+    DEPTH = 5,
+    FX_LEVEL = 6,
+    TONE = 7,
+    STEREO_WIDTH = 8
 };
 
 struct StereoDimensionPlugin {
@@ -23,9 +28,14 @@ struct StereoDimensionPlugin {
 
     const float* inputLeft = nullptr;
     const float* inputRight = nullptr;
-
     float* outputLeft = nullptr;
     float* outputRight = nullptr;
+
+    const float* speed = nullptr;
+    const float* depth = nullptr;
+    const float* fxLevel = nullptr;
+    const float* tone = nullptr;
+    const float* stereoWidth = nullptr;
 };
 
 LV2_Handle instantiate(
@@ -40,53 +50,31 @@ LV2_Handle instantiate(
         return nullptr;
 
     plugin->chorus.prepare(sampleRate, 0);
-
     return static_cast<LV2_Handle>(plugin);
 }
 
-void connectPort(
-    LV2_Handle instance,
-    uint32_t port,
-    void* data
-) {
-    auto* plugin =
-        static_cast<StereoDimensionPlugin*>(instance);
-
-    if (!plugin)
-        return;
+void connectPort(LV2_Handle instance, uint32_t port, void* data) {
+    auto* plugin = static_cast<StereoDimensionPlugin*>(instance);
+    if (!plugin) return;
 
     switch (port) {
-        case INPUT_LEFT:
-            plugin->inputLeft =
-                static_cast<const float*>(data);
-            break;
-
-        case INPUT_RIGHT:
-            plugin->inputRight =
-                static_cast<const float*>(data);
-            break;
-
-        case OUTPUT_LEFT:
-            plugin->outputLeft =
-                static_cast<float*>(data);
-            break;
-
-        case OUTPUT_RIGHT:
-            plugin->outputRight =
-                static_cast<float*>(data);
-            break;
+        case INPUT_LEFT: plugin->inputLeft = static_cast<const float*>(data); break;
+        case INPUT_RIGHT: plugin->inputRight = static_cast<const float*>(data); break;
+        case OUTPUT_LEFT: plugin->outputLeft = static_cast<float*>(data); break;
+        case OUTPUT_RIGHT: plugin->outputRight = static_cast<float*>(data); break;
+        case SPEED: plugin->speed = static_cast<const float*>(data); break;
+        case DEPTH: plugin->depth = static_cast<const float*>(data); break;
+        case FX_LEVEL: plugin->fxLevel = static_cast<const float*>(data); break;
+        case TONE: plugin->tone = static_cast<const float*>(data); break;
+        case STEREO_WIDTH: plugin->stereoWidth = static_cast<const float*>(data); break;
     }
 }
 
 void run(LV2_Handle instance, uint32_t sampleCount) {
-    auto* plugin =
-        static_cast<StereoDimensionPlugin*>(instance);
+    auto* plugin = static_cast<StereoDimensionPlugin*>(instance);
+    if (!plugin) return;
 
-    if (!plugin)
-        return;
-
-    if (!plugin->outputLeft || !plugin->outputRight)
-        return;
+    if (!plugin->outputLeft || !plugin->outputRight) return;
 
     if (!plugin->inputLeft || !plugin->inputRight) {
         std::fill_n(plugin->outputLeft, sampleCount, 0.0f);
@@ -94,17 +82,18 @@ void run(LV2_Handle instance, uint32_t sampleCount) {
         return;
     }
 
-    std::copy_n(
-        plugin->inputLeft,
-        sampleCount,
-        plugin->outputLeft
-    );
+    sd::Parameters parameters;
 
-    std::copy_n(
-        plugin->inputRight,
-        sampleCount,
-        plugin->outputRight
-    );
+    if (plugin->speed) parameters.speedHz = *plugin->speed;
+    if (plugin->depth) parameters.depth = *plugin->depth;
+    if (plugin->fxLevel) parameters.fxLevel = *plugin->fxLevel;
+    if (plugin->tone) parameters.tone = *plugin->tone;
+    if (plugin->stereoWidth) parameters.stereoWidth = *plugin->stereoWidth;
+
+    plugin->chorus.setParameters(parameters);
+
+    std::copy_n(plugin->inputLeft, sampleCount, plugin->outputLeft);
+    std::copy_n(plugin->inputRight, sampleCount, plugin->outputRight);
 
     plugin->chorus.process(
         plugin->outputLeft,
