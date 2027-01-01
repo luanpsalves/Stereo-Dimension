@@ -7,7 +7,7 @@
     doap:name "Stereo Dimension" ;
     rdfs:comment "Stereo chorus effect" ;
     lv2:project <https://github.com/luanpsalves/Stereo-Dimension> ;
-    lv2:requiredFeature lv2:hardRTCapable ;
+    lv2:optionalFeature lv2:hardRTCapable ;
     lv2:port
         [
             a lv2:InputPort, lv2:AudioPort ;
