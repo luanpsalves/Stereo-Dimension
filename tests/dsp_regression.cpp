@@ -1,5 +1,6 @@
 #include "Chorus.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <vector>
