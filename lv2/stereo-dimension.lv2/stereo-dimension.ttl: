@@ -32,4 +32,4 @@
             lv2:index 3 ;
             lv2:symbol "out_r" ;
             lv2:name "Output Right"
-        ] .
+        ] 
